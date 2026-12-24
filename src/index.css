@@ -1,0 +1,167 @@
+@import "tailwindcss";
+
+:root {
+  --paper-canvas: #f5f4ef;
+  --paper-surface: #ffffff;
+  --paper-ivory: #fffdf7;
+  --paper-ink: #1e1d1b;
+  --paper-ink-muted: #57534e;
+  --paper-ink-subtle: #78716c;
+  --paper-hairline: #d6d3cd;
+  --paper-hairline-strong: #beb9af;
+  --paper-math-well: #f2f0ea;
+  --paper-slate: #334155;
+  --paper-ochre: #b45309;
+  --paper-sticky: #fef3c7;
+  --paper-sticky-border: #eab308;
+  --paper-sticky-ink: #422006;
+
+  --status-pending: #64748b;
+  --status-pending-bg: #f1f5f9;
+  --status-running: #2563eb;
+  --status-running-bg: #eff6ff;
+  --status-completed: #15803d;
+  --status-completed-bg: #f0fdf4;
+  --status-error: #dc2626;
+  --status-error-bg: #fef2f2;
+}
+
+html,
+body,
+#root {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: var(--paper-canvas);
+  color: var(--paper-ink);
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+.font-editorial {
+  font-family: 'Newsreader', Georgia, 'Times New Roman', serif;
+  letter-spacing: -0.015em;
+}
+
+.font-mono-code {
+  font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+}
+
+/* Override tldraw canvas surface to warm archival chalk paper */
+.tl-background {
+  background-color: var(--paper-canvas) !important;
+}
+
+/* Subtle tactile paper elevation without loud glows */
+.node-card-surface {
+  background: var(--paper-surface);
+  border: 1px solid var(--paper-hairline);
+  box-shadow: 0 1px 2px rgba(28, 25, 23, 0.06), 0 8px 20px -10px rgba(28, 25, 23, 0.14);
+}
+
+.node-qna-surface {
+  background: var(--paper-ivory);
+  border: 1px dashed #d97706;
+  box-shadow: 0 1px 2px rgba(180, 83, 9, 0.07), 0 8px 20px -12px rgba(180, 83, 9, 0.18);
+}
+
+.node-sticky-surface {
+  background: linear-gradient(165deg, #fef9c3 0%, #fef08a 100%);
+  border: 1px solid #d4b128;
+  box-shadow: 0 2px 3px rgba(66, 32, 6, 0.08), 0 10px 20px -10px rgba(66, 32, 6, 0.22);
+}
+
+.node-task-surface {
+  background: var(--paper-surface);
+  border: 1px solid var(--paper-hairline-strong);
+  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.07), 0 10px 24px -12px rgba(15, 23, 42, 0.16);
+}
+
+/* Enable smooth text selection inside ConceptNode excerpts */
+.selectable-excerpt {
+  user-select: text !important;
+  -webkit-user-select: text !important;
+  cursor: text;
+}
+
+/* KaTeX typography refinement inside cards */
+.chalk-katex .katex-display {
+  margin: 0.2em 0;
+  overflow-x: auto;
+  overflow-y: hidden;
+  padding-bottom: 2px;
+}
+
+.chalk-katex .katex {
+  font-size: 0.98em;
+  color: #1c1917;
+}
+
+.chalk-katex-compact .katex-display {
+  margin: 0.15em 0;
+  overflow-x: auto;
+  overflow-y: hidden;
+}
+
+.chalk-katex-compact .katex {
+  font-size: 0.86em;
+  color: #292524;
+}
+
+/* Delicate studio scrollbars for diffs/logs/drawers */
+.chalk-scroll::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+.chalk-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.chalk-scroll::-webkit-scrollbar-thumb {
+  background: rgba(120, 113, 108, 0.35);
+  border-radius: 999px;
+}
+
+.chalk-scroll::-webkit-scrollbar-thumb:hover {
+  background: rgba(87, 83, 78, 0.55);
+}
+
+/* Studio toolbar glass panel */
+.studio-chrome {
+  background: rgba(255, 253, 249, 0.92);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(190, 185, 175, 0.8);
+  box-shadow: 0 2px 6px rgba(28, 25, 23, 0.06), 0 12px 28px -14px rgba(28, 25, 23, 0.18);
+}
+
+@keyframes subtlePulseDot {
+  0%, 100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.5;
+    transform: scale(0.85);
+  }
+}
+
+.animate-pulse-subtle {
+  animation: subtlePulseDot 1.4s ease-in-out infinite;
+}
+
+/* Keep tldraw built-in controls below ChalkOS command bar & drawers */
+.tlui-layout__top {
+  top: 68px !important;
+  z-index: 400 !important;
+}
+
+.tlui-layout__bottom {
+  z-index: 400 !important;
+}
+
+.tlui-layout__top__left {
+  display: none !important;
+}
